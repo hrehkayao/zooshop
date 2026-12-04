@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ZooShop – Товар</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">ZooShop</a>
+    <div class="nav-group">
+      <nav class="nav" id="nav">
+        <a href="index.html">Главная</a>
+        <a href="shop.html">Каталог</a>
+        <a href="promo.html">Акции</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <a href="cart.html" style="color:white;text-decoration:none;position:relative;">
+        🛒 <span id="cart-count" style="display:none;position:relative;top:-8px;left:-6px;background:#e74c3c;color:white;padding:2px 7px;border-radius:999px;font-size:13px;">0</span>
+      </a>
+      <div class="burger" id="burger">☰</div>
+    </div>
+</header>
+
+<main class="shop-page">
+    <div class="shop-content-wrapper" style="grid-template-columns:1fr;">
+        <section class="products" style="padding-top:40px;">
+            <div id="product-detail" class="product-detail">
+                <!-- Детали товара рендерит script.js -->
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    © 2025 ZooShop. Все права защищены.
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/script.js"></script>
+
+<!-- Modal Cart -->
+<div id="modal-cart" class="modal-cart-overlay" style="display:none;">
+  <div class="modal-cart-window">
+    <button class="modal-close" id="close-cart-modal" title="Закрыть">✕</button>
+    <h2 style="font-size:26px;color:#4a5eea">Корзина</h2>
+    <div id="modal-cart-content"></div>
+  </div>
+</div>
+
+</body>
+</html>

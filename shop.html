@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZooShop – Каталог товарів</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">ZooShop</a>
+    <div class="nav-group">
+      <nav class="nav" id="nav">
+        <a href="index.html">Головна</a>
+        <a href="shop.html">Каталог</a>
+        <a href="promo.html">Акції</a>
+        <a href="contacts.html">Контакти</a>
+      </nav>
+      <a href="cart.html" style="color:white;text-decoration:none;position:relative;">
+        🛒 <span id="cart-count" style="display:none;position:relative;top:-8px;left:-6px;background:#e74c3c;color:white;padding:2px 7px;border-radius:999px;font-size:13px;">0</span>
+      </a>
+      <div id="auth-buttons" style="display:flex;gap:10px;align-items:center;"></div>
+      <div class="burger" id="burger">☰</div>
+    </div>
+</header>
+
+<main class="shop-page">
+    <!-- 🔍 ПОИСК + СОРТИРОВКА завжди зверху -->
+    <div class="shop-controls">
+        <input type="text" id="search-input" placeholder="🔍 Пошук товару..." class="search-box">
+        <select id="sort-select" class="sort-box">
+            <option value="">Сортування</option>
+            <option value="price-low">За ціною (зростання)</option>
+            <option value="price-high">За ціною (спадання)</option>
+            <option value="name">За назвою</option>
+        </select>
+    </div>
+    <div class="shop-layout">
+      <aside class="shop-filters-box">
+          <div class="sidebar-filters">
+              <h3>Фільтри</h3>
+              <div class="filter-group">
+                  <h4>Тип тварини</h4>
+                  <label><input type="checkbox" value="dog"> Собаки</label>
+                  <label><input type="checkbox" value="cat"> Коти</label>
+              </div>
+              <div class="filter-group">
+                  <h4>Бренд</h4>
+                  <select id="brand-select">
+                      <option value="">Всі бренди</option>
+                      <option value="Trixie">Trixie</option>
+                  </select>
+              </div>
+              <button class="btn-apply-filters">Застосувати</button>
+          </div>
+      </aside>
+      <div class="shop-main-column">
+        <section class="products">
+            <h2>Товари</h2>
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+        <aside class="mini-cart" id="mini-cart"></aside>
+      </div>
+    </div>
+</main>
+
+<footer>
+    © 2025 ZooShop. Всі права захищені.
+</footer>
+
+<!-- Modal Cart -->
+<div id="modal-cart" class="modal-cart-overlay" style="display:none;">
+  <div class="modal-cart-window">
+    <button class="modal-close" id="close-cart-modal" title="Закрити">✕</button>
+    <h2 style="font-size:26px;color:#4a5eea">Кошик</h2>
+    <div id="modal-cart-content"></div>
+  </div>
+</div>
+
+<script src="js/auth-api.js"></script>
+<script src="js/header-auth.js"></script>
+<script type="module" src="script.js"></script>
+
+<script src="js/ai-chat.js"></script>
+</body>
+</html>

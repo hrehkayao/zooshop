@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Оформлення замовлення</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fa; margin: 0; }
+    .checkout-container {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 32px 28px 28px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #0001;
+    }
+    h1 { font-size: 26px; margin: 0 0 26px; color: #4658e0; }
+    label { display: block; margin-top: 16px; font-weight: 600; }
+    input {
+      width: 100%; padding: 10px; font-size: 18px;
+      margin-top: 7px; margin-bottom: 3px;
+      border: 1px solid #b6c6e0; border-radius: 6px;
+      background: #f8fafc;
+    }
+    .btn-order {
+      width: 100%; margin-top: 28px; padding: 12px;
+      font-size: 19px; background: linear-gradient(90deg,#4658e0,#58b6ff);
+      color: #fff; border: none; border-radius: 8px; cursor: pointer;
+      font-weight: bold; transition: 0.18s;
+    }
+    .btn-order:hover { filter: brightness(1.06);}
+    .success { color: #11b260; font-size: 20px; margin-top: 20px; font-weight: bold;}
+    .error { color: #e74c3c; font-size: 15px; margin-top: 5px; }
+    .back-link { display: block; margin-top: 22px; color: #4658e0; text-align: center;}
+  </style>
+</head>
+<body>
+  <div class="checkout-container">
+    <h1>Оформлення замовлення</h1>
+    <form id="orderForm" autocomplete="off" novalidate>
+      <label for="name">Ім'я</label>
+      <input type="text" id="name" required minlength="2" maxlength="32" placeholder="Ваше ім'я" />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required placeholder="example@mail.com" />
+
+      <label for="card">Номер картки</label>
+      <input type="text" id="card" inputmode="numeric" pattern="[0-9]{16}" required maxlength="19" placeholder="1234 5678 9012 3456" />
+
+      <button type="submit" class="btn-order">Підтвердити замовлення</button>
+      <div class="error" id="formError"></div>
+      <div class="success" id="formSuccess" style="display:none;">Дякуємо за замовлення! Ми надіслали підтвердження на пошту.</div>
+    </form>
+    <a href="index.html" class="back-link">На головну</a>
+  </div>
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const card = document.getElementById('card').value.replace(/\s/g,'');
+  const errorDiv = document.getElementById('formError');
+  const successDiv = document.getElementById('formSuccess');
+  errorDiv.textContent = '';
+  successDiv.style.display = 'none';
+
+  // Простая валидация
+  if(name.length < 2) { errorDiv.textContent = "Вкажіть коректне ім'я."; return; }
+  if(!/^[\w-\.]+@[\w-]+\.[a-z]{2,}$/i.test(email)) { errorDiv.textContent = "Некоректний Email."; return; }
+  if(!/^\d{16}$/.test(card)) { errorDiv.textContent = "Введіть коректний номер картки (16 цифр)."; return; }
+
+  // Успіх
+  successDiv.style.display = 'block';
+  this.querySelector('button').disabled = true;
+  // Тут можна відправити дані на сервер (ajax/fetch)
+});
+</script>
+</body>
+</html>

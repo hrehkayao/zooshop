@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація – ZooShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            max-width: 450px;
+            margin: 80px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease-in-out;
+        }
+        
+        .auth-container h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            font-size: 15px;
+        }
+        
+        .form-group input {
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .auth-btn {
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .auth-btn:active {
+            transform: translateY(0);
+        }
+        
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .auth-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">ZooShop</a>
+        <div class="nav-group">
+            <nav class="nav" id="nav">
+                <a href="index.html">Головна</a>
+                <a href="shop.html">Каталог</a>
+                <a href="promo.html">Акції</a>
+                <a href="contacts.html">Контакти</a>
+            </nav>
+            <a href="cart.html" style="color:white;text-decoration:none;position:relative;">
+                🛒 <span id="cart-count" style="display:none;position:relative;top:-8px;left:-6px;background:#e74c3c;color:white;padding:2px 7px;border-radius:999px;font-size:13px;">0</span>
+            </a>
+            <div id="auth-buttons" style="display:flex;gap:10px;align-items:center;">
+                <a href="login.html" style="color:white;text-decoration:none;padding:8px 15px;border:1px solid rgba(255,255,255,0.3);border-radius:6px;font-size:14px;">Вхід</a>
+                <a href="register.html" style="color:white;text-decoration:none;padding:8px 15px;background:rgba(255,255,255,0.2);border-radius:6px;font-size:14px;">Реєстрація</a>
+            </div>
+            <div class="burger" id="burger">☰</div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="auth-container">
+            <h1>Реєстрація</h1>
+            
+            <div id="backend-status" style="display:none;background:#fff3cd;color:#856404;padding:12px;border-radius:8px;margin-bottom:15px;font-size:14px;">
+                Backend не запущений! Запустіть: <code style="background:#f0f0f0;padding:2px 6px;border-radius:3px;">npm run backend</code>
+            </div>
+            
+            <div class="error-message" id="error-message"></div>
+            <div class="success-message" id="success-message"></div>
+            
+            <form class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label for="name">Ім'я</label>
+                    <input type="text" id="name" name="name" required minlength="2" placeholder="Введіть ваше ім'я">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="example@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" required minlength="6" placeholder="Мінімум 6 символів">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">Підтвердіть пароль</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required minlength="6" placeholder="Повторіть пароль">
+                </div>
+                
+                <button type="submit" class="auth-btn">Зареєструватися</button>
+            </form>
+            
+            <div class="auth-link">
+                Вже маєте акаунт? <a href="login.html">Увійти</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © 2025 ZooShop. Всі права захищені.
+    </footer>
+
+    <script src="js/auth-api.js"></script>
+    <script>
+        // Перевірка чи працює backend
+        async function checkBackend() {
+            try {
+                const response = await fetch('http://localhost:3000/api/users');
+                if (response.ok) {
+                    document.getElementById('backend-status').style.display = 'none';
+                } else {
+                    document.getElementById('backend-status').style.display = 'block';
+                }
+            } catch (error) {
+                document.getElementById('backend-status').style.display = 'block';
+            }
+        }
+        
+        // Перевіряємо при завантаженні сторінки
+        checkBackend();
+        
+        // Проверка авторизации
+        function checkAuth() {
+            const currentUser = getCurrentUser();
+            if (currentUser) {
+                window.location.href = 'index.html';
+            }
+        }
+        checkAuth();
+
+        // Обработка формы регистрации
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            const errorDiv = document.getElementById('error-message');
+            const successDiv = document.getElementById('success-message');
+            
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            
+            // Валидация
+            if (name.length < 2) {
+                errorDiv.textContent = "Ім'я повинно містити мінімум 2 символи";
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (!/^[\w-\.]+@[\w-]+\.[a-z]{2,}$/i.test(email)) {
+                errorDiv.textContent = "Введіть коректний email";
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorDiv.textContent = "Пароль повинен містити мінімум 6 символів";
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorDiv.textContent = "Паролі не співпадають";
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Показуємо завантаження
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Завантаження...';
+            
+            // Регистрация через API
+            const result = await registerUser(name, email, password);
+            
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            
+            if (result.success) {
+                successDiv.textContent = result.message;
+                successDiv.style.display = 'block';
+                
+                // Перенаправление на страницу входа через 1.5 секунды
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            } else {
+                errorDiv.textContent = result.message;
+                errorDiv.style.display = 'block';
+            }
+        });
+
+        // Бургер меню
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                burger.textContent = nav.classList.contains('active') ? '✕' : '☰';
+            });
+        }
+    </script>
+</body>
+</html>
+

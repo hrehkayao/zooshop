@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZooShop – Головна</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">ZooShop</a>
+    <div class="nav-group">
+      <nav class="nav" id="nav">
+        <a href="index.html">Головна</a>
+        <a href="shop.html">Каталог</a>
+        <a href="promo.html">Акції</a>
+        <a href="contacts.html">Контакти</a>
+      </nav>
+      <a href="cart.html" style="color:white;text-decoration:none;position:relative;">
+        🛒 <span id="cart-count" style="display:none;position:relative;top:-8px;left:-6px;background:#e74c3c;color:white;padding:2px 7px;border-radius:999px;font-size:13px;">0</span>
+      </a>
+      <div id="auth-buttons" style="display:flex;gap:10px;align-items:center;"></div>
+      <div class="burger" id="burger">☰</div>
+    </div>
+</header>
+
+<main class="main-content">
+    <section class="hero">
+        <h1>Ласкаво просимо до ZooShop!</h1>
+        <p>Сучасний магазин товарів для ваших улюбленців</p>
+        <a href="shop.html" class="btn">Перейти до каталогу</a>
+    </section>
+
+    <section class="info">
+        <h2>Наші переваги</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Якість</h3>
+                <p>Ми все робимо на високому рівні.</p>
+            </div>
+            <div class="card">
+                <h3>Швидкість</h3>
+                <p>Швидко, зручно, професійно.</p>
+            </div>
+            <div class="card">
+                <h3>Підтримка</h3>
+                <p>Завжди поруч, коли ви нас потребуєте.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2025 ZooShop. Всі права захищені.
+</footer>
+
+<script src="js/auth-api.js"></script>
+<script src="js/header-auth.js"></script>
+<script type="module" src="script.js"></script>
+<!-- Modal Cart -->
+<div id="modal-cart" class="modal-cart-overlay" style="display:none;">
+  <div class="modal-cart-window">
+    <button class="modal-close" id="close-cart-modal" title="Закрити">✕</button>
+    <h2 style="font-size:26px;color:#4a5eea">Кошик</h2>
+    <div id="modal-cart-content"></div>
+  </div>
+</div>
+
+<script src="js/ai-chat.js"></script>
+</body>
+</html>

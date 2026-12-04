@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZooShop – Контакти</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo">ZooShop</a>
+    <div class="nav-group">
+      <nav class="nav" id="nav">
+        <a href="index.html">Головна</a>
+        <a href="shop.html">Каталог</a>
+        <a href="promo.html">Акції</a>
+        <a href="contacts.html">Контакти</a>
+      </nav>
+      <a href="cart.html" style="color:white;text-decoration:none;position:relative;">
+        🛒 <span id="cart-count" style="display:none;position:relative;top:-8px;left:-6px;background:#e74c3c;color:white;padding:2px 7px;border-radius:999px;font-size:13px;">0</span>
+      </a>
+      <div id="auth-buttons" style="display:flex;gap:10px;align-items:center;"></div>
+      <div class="burger" id="burger">☰</div>
+    </div>
+</header>
+<main class="contacts-page" style="background:#f7f8fd;min-height:630px;">
+  <section class="contact-block" style="max-width:820px;margin:38px auto 0 auto;background:white;box-shadow:0 4px 24px #c3cfe217;padding:42px 32px 32px 32px;border-radius:20px;">
+    <h2 style="font-size:36px;margin-bottom:22px;color:#4a5eea;text-align:center;">Звʼяжіться з нами</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:42px 32px;justify-content:space-between;">
+      <div style="flex:1 0 270px;min-width:240px;">
+        <div style="font-size:18px;margin-bottom:17px;"> <b>Email:</b> <a style="color:#667eea;" href="mailto:info@zooshop.com">info@zooshop.com</a> </div>
+        <div style="font-size:18px;margin-bottom:17px;"> <b>Телефон:</b> <a style="color:#667eea;" href="tel:+380123456789">+38 (099) 741-88-89</a> </div>
+        <div style="font-size:18px;"> <b>Адреса:</b> м. Черкаси, вул. Чорновола, 51 </div>
+        <div style="margin-top:22px;border-radius:13px;overflow:hidden;width:100%;max-width:310px;">
+          <iframe src="https://yandex.ua/map-widget/v1/-/CCUB7KgyrA" width="100%" height="170" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div style="flex:1 1 280px;min-width:260px;">
+        <form class="contact-form" style="display:flex;flex-direction:column;gap:18px;max-width:360px;">
+          <label style="font-weight:600;color:#333;">Ваш e-mail
+            <input type="email" name="user_email" required style="width:100%;padding:11px 10px;border:2px solid #667eea;border-radius:8px;font-size:15px;margin-top:6px;">
+          </label>
+          <label style="font-weight:600;color:#333;">Повідомлення
+            <textarea name="user_message" rows="4" required style="width:100%;padding:11px 10px;border:2px solid #667eea;border-radius:8px;font-size:15px;margin-top:6px;"></textarea>
+          </label>
+          <button type="submit" class="btn" style="margin-top:16px;">Відправити</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  © 2025 ZooShop. Всі права захищені.
+</footer>
+<!-- Modal Cart -->
+<div id="modal-cart" class="modal-cart-overlay" style="display:none;">
+  <div class="modal-cart-window">
+    <button class="modal-close" id="close-cart-modal" title="Закрити">✕</button>
+    <h2 style="font-size:26px;color:#4a5eea">Кошик</h2>
+    <div id="modal-cart-content"></div>
+  </div>
+</div>
+<script src="js/auth-api.js"></script>
+<script src="js/header-auth.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "zooshop",
+  "version": "1.0.0",
+  "description": "Інтернет-магазин ZooShop",
+  "scripts": {
+    "start": "node server.js",
+    "backend": "node backend.js"
+  },
+  "dependencies": {
+    "mongoose": "^8.9.5"
+  }
+}

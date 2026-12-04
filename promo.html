@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZooShop – Aкції</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo">ZooShop</a>
+    <div class="nav-group">
+      <nav class="nav" id="nav">
+        <a href="index.html">Головна</a>
+        <a href="shop.html">Каталог</a>
+        <a href="promo.html">Акції</a>
+        <a href="contacts.html">Контакти</a>
+      </nav>
+      <a href="cart.html" style="color:white;text-decoration:none;position:relative;">
+        🛒 <span id="cart-count" style="display:none;position:relative;top:-8px;left:-6px;background:#e74c3c;color:white;padding:2px 7px;border-radius:999px;font-size:13px;">0</span>
+      </a>
+      <div id="auth-buttons" style="display:flex;gap:10px;align-items:center;"></div>
+      <div class="burger" id="burger">☰</div>
+    </div>
+</header>
+<main style="background:#f6f8fc;">
+  <section style="max-width:900px;margin:45px auto 36px auto;padding:39px 32px 24px 32px;background:white;box-shadow:0 4px 27px #b6c5e01a;border-radius:20px;">
+    <h2 style="font-size:38px;text-align:center;color:#4a5eea;margin-bottom:27px;">Актуальні акції ZooShop</h2>
+    <div class="promo-grid" style="display:grid;gap:32px 22px;grid-template-columns:1fr 1fr;align-items:start;">
+      <div class="promo-card" style="background:linear-gradient(135deg,#e0ecfc 0%, #cae5fa 100%);border-radius:16px;box-shadow:0 2px 16px #b6c5e019;padding:30px 24px 22px 24px;display:flex;flex-direction:column;align-items:left;">
+        <div style="font-size:22px;font-weight:700;color:#667eea;">-30% на все для котів!</div>
+        <div style="font-size:18px;color:#3b2f74;margin:13px 0 16px 0;">Тільки до 31 грудня. Акція діє на всі товари для котів: корми, іграшки, аксесуари, домівки та ін.</div>
+        <div><a class="btn" style="padding:10px 28px;font-size:15px;" href="shop.html#catFilter" data-filter="cat">Каталог для котів</a></div>
+      </div>
+      <div class="promo-card" style="background:linear-gradient(135deg,#ffebd2 0%, #ffc7e6 100%);border-radius:16px;box-shadow:0 2px 16px #ffc1071a;padding:30px 24px 22px 24px;display:flex;flex-direction:column;align-items:left;">
+        <div style="font-size:22px;font-weight:700;color:#fe5692;">Подарунки при замовленні від 1000 грн</div>
+        <div style="font-size:18px;color:#3b2f74;margin:13px 0 16px 0;">Замовте на суму від 1000 грн і отримайте подарунок для улюбленця – ласощі або іграшку!</div>
+        <div><a class="btn" style="padding:10px 28px;font-size:15px;" href="shop.html">До каталогу</a></div>
+      </div>
+      <div class="promo-card" style="grid-column:1/-1;background:linear-gradient(135deg,#dbffe1 0%, #e7fcb2 100%);border-radius:16px;box-shadow:0 2px 16px #4caf501a;padding:30px 24px 22px 24px;display:flex;flex-direction:column;align-items:left;">
+        <div style="font-size:22px;font-weight:700;color:#5cb85c;">Безкоштовна доставка!</div>
+        <div style="font-size:18px;color:#3b2f74;margin:13px 0 16px 0;">На всі замовлення від 700 грн — доставка по Києву безкоштовна! Встигніть скористатися вигідними умовами.</div>
+        <div><a class="btn" style="padding:10px 28px;font-size:15px;" href="shop.html">Переглянути каталог</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  © 2025 ZooShop. Всі права захищені.
+</footer>
+<!-- Modal Cart -->
+<div id="modal-cart" class="modal-cart-overlay" style="display:none;">
+  <div class="modal-cart-window">
+    <button class="modal-close" id="close-cart-modal" title="Закрити">✕</button>
+    <h2 style="font-size:26px;color:#4a5eea">Кошик</h2>
+    <div id="modal-cart-content"></div>
+  </div>
+</div>
+<script src="js/auth-api.js"></script>
+<script src="js/header-auth.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
